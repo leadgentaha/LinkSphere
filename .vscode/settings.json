@@ -1,0 +1,13 @@
+{
+  "css.lint.unknownAtRules": "ignore",
+  "tailwindCSS.lint.unknownAtRules": "ignore",
+  "js/ts.tsdk.path": "node_modules\\typescript\\lib",
+  "typescript.tsdk.promptToUseWorkspaceVersion": true,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "tailwindCSS.experimental.configFile": ".vscode/tailwind.config.css",
+  "tailwindCSS.includeLanguages": {
+    "css": "tailwindcss"
+  }
+}
