@@ -195,7 +195,37 @@ export const usePeopleStore = create<PeopleState>()(
     }),
     {
       name: 'linksphere-people',
-      version: 2,
+      version: 3,
+      migrate: (persistedState: any, version: number) => {
+        // Migration from version 1 to 2: Added tags, customFields, notes arrays
+        if (version === 1) {
+          return {
+            ...persistedState,
+            people: (persistedState.people || []).map((p: any) => ({
+              ...p,
+              tags: p.tags || [],
+              customFields: p.customFields || [],
+              notes: p.notes || [],
+            })),
+            relationships: persistedState.relationships || [],
+            timeline: persistedState.timeline || [],
+            attachments: persistedState.attachments || [],
+          };
+        }
+        // Migration from version 2 to 3: Ensure all people have relationshipType
+        if (version === 2) {
+          return {
+            ...persistedState,
+            people: (persistedState.people || []).map((p: any) => ({
+              ...p,
+              relationshipType: p.relationshipType || 'Friend',
+              relationshipStrength: p.relationshipStrength || 3,
+            })),
+          };
+        }
+        return persistedState;
+      },
     }
+
   )
 );

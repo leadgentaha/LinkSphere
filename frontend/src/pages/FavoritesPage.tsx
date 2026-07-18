@@ -55,9 +55,11 @@ export function FavoritesPage() {
                 </p>
                 <p className="text-xs text-neutral-500 truncate">
                   {person.nickname && `${person.nickname} · `}
+                  {person.relationshipType && `${person.relationshipType} · `}
                   {person.categories?.slice(0, 2).join(', ')}
                 </p>
               </div>
+
               <button
                 onClick={(e) => {
                   e.stopPropagation();

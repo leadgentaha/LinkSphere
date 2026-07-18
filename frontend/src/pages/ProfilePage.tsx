@@ -113,6 +113,14 @@ export function ProfilePage() {
                 <Users size={14} />
                 {connectedPeople.length} connections
               </span>
+              {person.relationshipType && (
+                <span
+                  className="flex items-center gap-1.5 font-medium"
+                  style={{ color: RELATIONSHIP_COLORS[person.relationshipType] || '#6B7280' }}
+                >
+                  {person.relationshipType}
+                </span>
+              )}
               {person.relationshipStrength && (
                 <span className="flex items-center gap-1.5">
                   <Star size={14} />
@@ -120,6 +128,7 @@ export function ProfilePage() {
                 </span>
               )}
             </div>
+
           </div>
         </div>
       </Card>

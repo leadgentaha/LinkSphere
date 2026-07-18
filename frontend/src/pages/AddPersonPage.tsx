@@ -68,7 +68,8 @@ export function AddPersonPage() {
         setProfilePic(person.profilePicture || null);
       }
     }
-  }, [id, getPerson]);
+  }, [id]); // Only depend on id, not getPerson
+
 
   const updateField = (field: string, value: any) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -99,6 +100,33 @@ export function AddPersonPage() {
     if (!name) return;
 
     if (isEditMode && id) {
+      // Verify the person exists before updating
+      const existingPerson = getPerson(id);
+      if (!existingPerson) {
+        // Person not found, create as new
+        const newPerson: Person = {
+          id: generateUUID(),
+          name,
+          nickname: formData.nickname,
+          gender: formData.gender as any,
+          birthday: formData.birthday || undefined,
+          profilePicture: profilePic || undefined,
+          phone: formData.phone,
+          email: formData.email,
+          city: formData.city,
+          categories: formData.categories || [],
+          tags: formData.tags || [],
+          isFavorite: formData.isFavorite || false,
+          relationshipStrength: (formData.relationshipStrength || 3) as 1|2|3|4|5,
+          relationshipType: formData.relationshipType ?? 'Friend',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        };
+        addPerson(newPerson);
+        navigate('/');
+        return;
+      }
+
       // Update existing person
       updatePerson(id, {
         name,
@@ -141,6 +169,7 @@ export function AddPersonPage() {
       navigate('/');
     }
   };
+
 
   const canProceed = () => {
     if (currentStep === 0) return (formData.name?.trim()?.length ?? 0) > 0;

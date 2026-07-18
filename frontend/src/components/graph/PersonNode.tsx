@@ -3,6 +3,7 @@ import { Handle, Position, type NodeProps } from '@xyflow/react';
 import { Avatar } from '../ui/Avatar';
 import { Star } from 'lucide-react';
 import type { Person } from '../../types';
+import { RELATIONSHIP_COLORS } from '../../types';
 
 export type PersonNodeData = {
   person: Person;
@@ -25,6 +26,8 @@ export const PersonNode = memo(({ data }: NodeProps) => {
     'border-blue-400',
     'border-blue-500',
   ];
+
+  const relColor = RELATIONSHIP_COLORS[person.relationshipType] || '#6B7280';
 
   return (
     <div
@@ -51,6 +54,13 @@ export const PersonNode = memo(({ data }: NodeProps) => {
           {person.nickname && (
             <p className="text-xs text-neutral-500 truncate">{person.nickname}</p>
           )}
+          {/* Show the person's relationship type tag */}
+          <span
+            className="text-[10px] font-medium mt-0.5 inline-block"
+            style={{ color: relColor }}
+          >
+            {person.relationshipType}
+          </span>
         </div>
         {isFavorite && (
           <Star size={12} className="text-amber-400 fill-amber-400" />
