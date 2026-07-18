@@ -45,7 +45,7 @@
 
 ## Screenshots
 
-> *(Add screenshots here)*
+> <img width="1217" height="938" alt="Screenshot 2026-07-19 000937" src="https://github.com/user-attachments/assets/46208e6b-ec35-4b44-abf8-bff6170f5524" />
 
 ## Tech Stack
 
